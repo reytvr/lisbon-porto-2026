@@ -239,36 +239,41 @@ function resolvePins(list, c) {
 
 /* ---------- photos (Wikipedia search term), menus, prices, booking ---------- */
 const EX = {
- comercio:{img:'Praça do Comércio'}, arco:{img:'Rua Augusta Arch'}, justa:{img:'Santa Justa Lift'}, rossio:{img:'Rossio Square Lisbon'},
- carmo:{img:'Carmo Convent Lisbon'}, se:{img:'Lisbon Cathedral'}, castelo:{img:'São Jorge Castle'}, luzia:{img:'Miradouro de Santa Luzia'},
- graca:{img:'Miradouro da Senhora do Monte'}, spedro:{img:'Miradouro de São Pedro de Alcântara'}, brasileira:{img:'A Brasileira café Lisbon'},
- tram28:{img:'Lisbon tram 28'}, alfama:{img:'Alfama'}, fadomuseum:{img:'Fado Museum Lisbon'}, oriente:{img:'Gare do Oriente'},
- jeronimos:{img:'Jerónimos Monastery'}, torre:{img:'Belém Tower'}, nata:{img:'Pastéis de Belém',price:'€',menu:[['Pastel de Belém (custard tart)','about €1.50']]},
- saodebento:{img:'Portuguese steak bife',cap:'Dish photo',price:'€€€ · about €35 to €45 a person',menu:[['Bife à Café de São Bento (steak in cream and mustard sauce)','signature'],['Steak tartare or carpaccio','starter'],['Prego (steak roll), skip the bread','light option']],book:'https://cafesaobento.com',hours:'Lunch Mon to Fri, dinner every day from 19:00 until late'},
- saladecorte:{img:'Dry-aged beef steak',cap:'Dish photo',price:'€€€ · about €40 to €60 a person',menu:[['Dry-aged rib-eye or T-bone, charcoal oven','signature'],['Grilled vegetables or salad','side'],['Oxtail','house favourite']],book:'https://saladecorte.pt',hours:'Lunch and dinner every day'},
- bonjardim:{img:'Piri piri chicken',cap:'Dish photo',price:'€ · about €12 to €18 a person',menu:[['Frango assado piri-piri (half chicken)','signature'],['Mixed salad','side'],['Grilled pork or steak','options']],phone:'+351 21 342 7424',hours:'Every day 12:00 to 23:00. No booking, just walk in.'},
- zecornos:{img:'Grilled pork ribs',cap:'Dish photo',price:'€ · about €12 to €18 a person',menu:[['Entrecosto ("piano" pork ribs)','best-seller'],['Grilled steak or pork chop','with salad']],phone:'+351 21 886 9641',hours:'Lunch Mon to Sat; dinner Thu to Sat. Walk-in, arrive early.'},
- trindade:{img:'Cervejaria Trindade',price:'€€ · about €25 to €35 a person',menu:[['Bife à Trindade (steak with egg and sauce)','signature'],['Presunto (cured ham)','starter'],['Salad instead of chips','ask for it']],book:'https://www.cervejariatrindade.pt/en/',phone:'+351 213 423 506',hours:'Every day from noon until midnight (1:00 Fri and Sat)'},
- timeout:{img:'Mercado da Ribeira Lisbon',price:'€€ · stalls about €10 to €20 a dish',menu:[['Steak, grilled chicken and charcuterie stalls','pick and mix'],['Santini ice cream stall','for him']],hours:'Every day, roughly 10:00 to midnight'},
- santini:{img:'Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'}, nannarella:{img:'Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'},
- manteigaria:{img:'Pastel de nata',price:'€ · about €1.50 a tart'},
- saobento:{img:'São Bento railway station'}, lello:{img:'Livraria Lello'}, clerigos:{img:'Clérigos Church'}, sep:{img:'Porto Cathedral'},
- ribeira:{img:'Ribeira Porto'}, ponte:{img:'Dom Luís I Bridge'}, morro:{img:'Jardim do Morro'}, cellars:{img:'Port wine cellars Vila Nova de Gaia',price:'€€ · tours and tastings about €20 to €40 a person'},
- bolhao:{img:'Bolhão Market',price:'€ · ham, cheese and olives priced by weight'}, almas:{img:'Capela das Almas'}, majestic:{img:'Majestic Café Porto',price:'€€ · coffee is pricey, about €5'},
- brasao:{img:'Francesinha',cap:'Dish photo: francesinha',price:'€€ · about €20 to €30 a person',menu:[['Lombo (sirloin) with Serra da Estrela cheese','keto pick'],['Picanha with salad','keto pick'],['Francesinha','for him, not keto']],phone:'+351 93 415 8672',hours:'Lunch and dinner every day'},
- avillezp:{img:'Cantinho do Avillez',price:'€€€ · about €35 to €50 a person',menu:[['Francesinha "Cantinho style"','for him'],['Meat dishes with vegetables','ask to swap rice or potatoes']],book:'https://www.cantinhodoavillez.pt/en/cantinho-do-avillez-porto/',phone:'+351 223 227 879',hours:'Every day 12:30 to 23:00'},
- manteigariap:{img:'Pastel de nata',price:'€ · about €1.50 a tart'}, confbolhao:{img:'Pão de ló',cap:'Photo of pão de ló',price:'€ · pastries about €1.50 to €3'},
- campanha:{img:'Porto Campanhã station'}
+ comercio:{img:'c:Praça do Comércio Lisboa'}, arco:{img:'w:Rua Augusta Arch'}, justa:{img:'w:Santa Justa Lift'}, rossio:{img:'w:Rossio'},
+ carmo:{img:'w:Carmo Convent'}, se:{img:'w:Lisbon Cathedral'}, castelo:{img:'w:São Jorge Castle'}, luzia:{img:'c:Miradouro de Santa Luzia'},
+ graca:{img:'c:Miradouro da Senhora do Monte'}, spedro:{img:'c:Miradouro de São Pedro de Alcântara'}, brasileira:{img:'w:A Brasileira'},
+ tram28:{img:'c:Lisbon tram 28'}, alfama:{img:'w:Alfama'}, fadomuseum:{img:'w:Fado Museum'}, oriente:{img:'c:Estação do Oriente Calatrava'},
+ jeronimos:{img:'w:Jerónimos Monastery'}, torre:{img:'w:Belém Tower'}, nata:{img:'w:Pastéis de Belém',price:'€',menu:[['Pastel de Belém (custard tart)','about €1.50']]},
+ saodebento:{img:'w:Steak',cap:'Dish photo',price:'€€€ · about €35 to €45 a person',menu:[['Bife à Café de São Bento (steak in cream and mustard sauce)','signature'],['Steak tartare or carpaccio','starter'],['Prego (steak roll), skip the bread','light option']],book:'https://cafesaobento.com',hours:'Lunch Mon to Fri, dinner every day from 19:00 until late'},
+ saladecorte:{img:'w:Steak',cap:'Dish photo',price:'€€€ · about €40 to €60 a person',menu:[['Dry-aged rib-eye or T-bone, charcoal oven','signature'],['Grilled vegetables or salad','side'],['Oxtail','house favourite']],book:'https://saladecorte.pt',hours:'Lunch and dinner every day'},
+ bonjardim:{img:'c:Frango piri-piri',cap:'Piri-piri chicken',price:'€ · about €12 to €18 a person',menu:[['Frango assado piri-piri (half chicken)','signature'],['Mixed salad','side'],['Grilled pork or steak','options']],phone:'+351 21 342 7424',hours:'Every day 12:00 to 23:00. No booking, just walk in.'},
+ zecornos:{img:'w:Churrasco',cap:'Grilled meat',price:'€ · about €12 to €18 a person',menu:[['Entrecosto ("piano" pork ribs)','best-seller'],['Grilled steak or pork chop','with salad']],phone:'+351 21 886 9641',hours:'Lunch Mon to Sat; dinner Thu to Sat. Walk-in, arrive early.'},
+ trindade:{img:'c:Cervejaria Trindade',price:'€€ · about €25 to €35 a person',menu:[['Bife à Trindade (steak with egg and sauce)','signature'],['Presunto (cured ham)','starter'],['Salad instead of chips','ask for it']],book:'https://www.cervejariatrindade.pt/en/',phone:'+351 213 423 506',hours:'Every day from noon until midnight (1:00 Fri and Sat)'},
+ timeout:{img:'c:Mercado da Ribeira Time Out',price:'€€ · stalls about €10 to €20 a dish',menu:[['Steak, grilled chicken and charcuterie stalls','pick and mix'],['Santini ice cream stall','for him']],hours:'Every day, roughly 10:00 to midnight'},
+ santini:{img:'w:Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'}, nannarella:{img:'w:Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'},
+ manteigaria:{img:'c:Manteigaria pastel de nata',price:'€ · about €1.50 a tart'},
+ saobento:{img:'w:São Bento railway station'}, lello:{img:'w:Livraria Lello'}, clerigos:{img:'w:Clérigos Church'}, sep:{img:'w:Porto Cathedral'},
+ ribeira:{img:'c:Cais da Ribeira Porto'}, ponte:{img:'w:Dom Luís I Bridge'}, morro:{img:'c:Jardim do Morro'}, cellars:{img:'c:Caves vinho do Porto Gaia',price:'€€ · tours and tastings about €20 to €40 a person'},
+ bolhao:{img:'c:Mercado do Bolhão',price:'€ · ham, cheese and olives priced by weight'}, almas:{img:'c:Capela das Almas Porto'}, majestic:{img:'c:Café Majestic Porto',price:'€€ · coffee is pricey, about €5'},
+ brasao:{img:'w:Francesinha',cap:'Dish photo: francesinha',price:'€€ · about €20 to €30 a person',menu:[['Lombo (sirloin) with Serra da Estrela cheese','keto pick'],['Picanha with salad','keto pick'],['Francesinha','for him, not keto']],phone:'+351 93 415 8672',hours:'Lunch and dinner every day'},
+ avillezp:{img:'c:Cantinho do Avillez',price:'€€€ · about €35 to €50 a person',menu:[['Francesinha "Cantinho style"','for him'],['Meat dishes with vegetables','ask to swap rice or potatoes']],book:'https://www.cantinhodoavillez.pt/en/cantinho-do-avillez-porto/',phone:'+351 223 227 879',hours:'Every day 12:30 to 23:00'},
+ manteigariap:{img:'w:Pastel de nata',price:'€ · about €1.50 a tart'}, confbolhao:{img:'c:Confeitaria do Bolhão',cap:'Photo of pão de ló',price:'€ · pastries about €1.50 to €3'},
+ campanha:{img:'w:Porto-Campanhã railway station'}
 };
-const photoCache = store.get('photos', {});
+const photoCache = store.get('photos2', {});
 async function photoFor(term) {
   if (term in photoCache) return photoCache[term];
   try {
-    const r = await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(term) + '&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&format=json&origin=*');
-    const j = await r.json();
-    const pg = Object.values(j?.query?.pages || {})[0];
-    const src = pg?.thumbnail?.source || null;
-    photoCache[term] = src && src.startsWith('https://') ? src : null; store.set('photos', photoCache);
+    const [kind, q] = [term.slice(0, 1), term.slice(2)];
+    let src = null;
+    if (kind === 'w') {
+      const j = await (await fetch('https://en.wikipedia.org/w/api.php?action=query&titles=' + encodeURIComponent(q) + '&prop=pageimages&piprop=thumbnail&pithumbsize=900&redirects=1&format=json&origin=*')).json();
+      src = Object.values(j?.query?.pages || {})[0]?.thumbnail?.source || null;
+    } else {
+      const j = await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*')).json();
+      src = Object.values(j?.query?.pages || {})[0]?.imageinfo?.[0]?.thumburl || null;
+    }
+    photoCache[term] = src && src.startsWith('https://') ? src : null; store.set('photos2', photoCache);
     return photoCache[term];
   } catch (e) { return null; }
 }
@@ -411,7 +416,7 @@ function openPlace(id) {
     (POIS.some(y => y.id === p.id) ? (stamps.has(p.id) ? '<span class="btn alt">Stamp collected</span>' : '<button class="btn alt" data-stamp="' + esc(p.id) + '">I\'m here! Collect stamp</button>') : '') +
     '<button class="btn alt" id="closeSheet">Close</button></div>' + ((p.k === 'food' || p.k === 'sweet') ? '<p class="note">Prices are approximate and December hours can change; check before you go.</p>' : '');
   $('#sheet').classList.add('open'); $('#sheet').scrollTop = 0;
-  if (x.img) photoFor(x.img).then(src => { const ph = $('#ph'); if (!ph) return; if (src) { const im = new Image(); im.alt = p.n; im.src = src; im.onerror = () => ph.remove(); ph.append(im); const sm = document.createElement('small'); sm.textContent = (x.cap ? x.cap + ' · ' : '') + 'Wikipedia'; ph.append(sm); } else ph.remove(); });
+  if (x.img) photoFor(x.img).then(src => { const ph = $('#ph'); if (!ph) return; if (src) { const im = new Image(); im.alt = p.n; im.src = src; im.onerror = () => ph.remove(); ph.append(im); const sm = document.createElement('small'); sm.textContent = (x.cap ? x.cap + ' · ' : '') + 'Wikimedia'; ph.append(sm); } else ph.remove(); });
   if (map) map.easeTo({ center: [p.lo, p.la], offset: [0, -Math.round(innerHeight * .25)], duration: 600 });
 }
 function closeSheet() { $('#sheet').classList.remove('open'); }
@@ -573,8 +578,8 @@ function updEur() { $('#eurchip').innerHTML = '€1 = ₪' + esc(rate.toFixed(2)
 function updWx() { const c = cityAt(now()), w = wx[c]; $('#wxchip').innerHTML = w ? Math.round(w.cur) + '°C <small>' + esc(CITY[c].n) + '</small>' : (c === 'L' ? '15°' : '14°') + ' <small>typical</small>'; }
 async function fetchLive() {
   try {
-    const r = await fetch('https://api.frankfurter.app/latest?from=EUR&to=ILS'); const j = await r.json();
-    if (j?.rates?.ILS && rateSrc !== 'set by you') { rate = j.rates.ILS; rateSrc = 'ECB rate of ' + j.date; store.set('rate', rate); store.set('rateSrc', rateSrc); updEur(); }
+    const r = await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=ILS'); const j = await r.json();
+    if (j?.rates?.ILS && rateSrc !== 'set by you') { rate = j.rates.ILS; rateSrc = 'European Central Bank rate, ' + j.date; store.set('rate', rate); store.set('rateSrc', rateSrc); updEur(); }
   } catch (e) {}
   for (const c of ['L', 'P']) {
     try {
