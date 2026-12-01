@@ -47,16 +47,16 @@ const POIS = [
  {id:'alfama',c:'L',k:S,n:'Alfama lanes',la:38.7115,lo:-9.1290,d:'The oldest neighbourhood: a maze of stairs, laundry lines and tiny tascas. Wear grippy shoes, the cobbles are slippery.',f:'"Alfama" comes from the Arabic al-hamma, "hot springs".'},
  {id:'fadomuseum',c:'L',k:S,n:'Fado Museum',la:38.7104,lo:-9.1278,d:'Small, lovely museum with headphones to hear fado legends. Nice warm-up before your show.',f:'Fado was added to UNESCO\'s Intangible Cultural Heritage list in 2011.'},
  {id:'oriente',c:'L',k:M,n:'Oriente station',la:38.7678,lo:-9.0990,d:'Your 10:09 train to Porto leaves from here. Taxi from Baixa takes 15 to 20 min (about €12 to €15).',f:'Its glass-and-steel "forest" roof was designed by Santiago Calatrava for Expo 98.'},
- {id:'santini',c:'L',k:W,n:'Santini (Chiado)',la:38.7115,lo:-9.1398,d:'Lisbon\'s most famous ice cream, since 1949. Fruit sorbets and creamy flavours.',f:'Santini started as a beach stand in Cascais, where Europe\'s exiled royals queued for it in the 1950s.',sweet:'A treat for him. For you: a cup of a fruit sorbet is lighter, or just an espresso.'},
+ {id:'santini',c:'L',k:W,n:'Santini (Chiado)',la:38.7118,lo:-9.1403,q:'Santini, Rua do Carmo 88, Lisboa',d:'Lisbon\'s most famous ice cream, since 1949. Fruit sorbets and creamy flavours.',f:'Santini started as a beach stand in Cascais, where Europe\'s exiled royals queued for it in the 1950s.',sweet:'A treat for him. For you: a cup of a fruit sorbet is lighter, or just an espresso.'},
  {id:'nannarella',c:'L',k:W,n:'Nannarella',la:38.7136,lo:-9.1497,d:'Tiny Roman-style gelateria near São Bento, served with a spatula. Expect a short queue.',f:'The owner is from Rome and makes everything fresh each day.',sweet:'Try the panna (cream) topping for him. Ask for a taste first: "Posso provar?"'},
  {id:'manteigaria',c:'L',k:W,n:'Manteigaria (Chiado)',la:38.7108,lo:-9.1440,d:'Many locals\' favourite pastel de nata, warm from the oven. A bell rings when a fresh batch comes out!',f:'The custard tarts are baked in front of you all day.',sweet:'Eat it warm with cinnamon and powdered sugar on top.'},
  {id:'jeronimos',c:'L',k:S,n:'Jerónimos Monastery (Belém)',la:38.6979,lo:-9.2068,d:'Lacy stone cloister, a UNESCO site. Closed Mondays. Tram 15 from Praça do Comércio, about 25 min.',f:'It was paid for with the "pepper tax" on spices from Vasco da Gama\'s route to India.'},
  {id:'torre',c:'L',k:S,n:'Belém Tower',la:38.6916,lo:-9.2160,d:'A little fortress on the river, the starting point for explorers.',f:'Look for the stone rhinoceros on the wall: one of Europe\'s first rhino carvings, from 1515.'},
  {id:'nata',c:'L',k:F,n:'Pastéis de Belém',la:38.6975,lo:-9.2032,d:'The original custard tart bakery, since 1837.',f:'Legend says only a handful of master bakers know the recipe, which is kept in a locked room.',keto:'Pure sugar and pastry. Share one bite for the story, or skip and admire.'},
- {id:'saodebento',c:'L',k:F,n:'Café de São Bento',la:38.7128,lo:-9.1532,d:'Clubby red room famous for one thing: steak in a creamy mustard sauce.',f:'Politicians from the parliament next door have argued over these steaks for decades.',keto:'Ask: "Bife com salada, sem batatas" (steak with salad, no fries). The sauce is cream-based, so it\'s keto friendly.'},
- {id:'saladecorte',c:'L',k:F,n:'Sala de Corte',la:38.7073,lo:-9.1478,d:'Small steakhouse with dry-aged beef cooked in a charcoal oven. Book ahead.',f:'It is a tiny room, so booking ahead really matters.',keto:'Steak plus grilled vegetables or salad. Skip the bread basket ("couvert").'},
+ {id:'saodebento',c:'L',k:F,n:'Café de São Bento',q:'Café de São Bento, Rua de São Bento 212, Lisboa',la:38.7128,lo:-9.1532,d:'Clubby red room famous for one thing: steak in a creamy mustard sauce. Book ahead for dinner.',f:'Politicians from the parliament next door have argued over these steaks for decades.',keto:'Ask: "Bife com salada, sem batatas" (steak with salad, no fries). The sauce is cream-based, so it\'s keto friendly.'},
+ {id:'saladecorte',c:'L',k:F,n:'Sala de Corte',la:38.7074,lo:-9.1468,q:'Sala de Corte, Rua da Ribeira Nova 28, Lisboa',d:'Small steakhouse with dry-aged beef cooked in a charcoal oven, next to Time Out Market. Book ahead.',f:'It is a tiny room, so booking ahead really matters.',keto:'Steak plus grilled vegetables or salad. Skip the bread basket ("couvert").'},
  {id:'bonjardim',c:'L',k:F,n:'Bonjardim (Rei dos Frangos)',la:38.7153,lo:-9.1408,d:'Classic, cheap and cheerful piri-piri chicken near Restauradores.',f:'Piri-piri chilli came to Portugal from Africa; Portuguese sailors spread it around the world.',keto:'"Meio frango com salada, sem batatas". Ask for the piri-piri oil on the side.'},
- {id:'zecornos',c:'L',k:F,n:'Zé dos Cornos',la:38.7152,lo:-9.1350,d:'Tiny, beloved Mouraria tasca for grilled meat at lunch. Expect to share tables.',f:'The name means "Joe of the Horns". Just go with it.',keto:'Grilled pork ribs or beef with salad. Lunch only, arrive by 12:30.'},
+ {id:'zecornos',c:'L',k:F,n:'Zé dos Cornos',q:'Zé dos Cornos, Beco dos Surradores 5, Lisboa',la:38.7152,lo:-9.1350,d:'Tiny, beloved Mouraria tasca for grilled meat at lunch. Expect to share tables.',f:'The name means "Joe of the Horns". Just go with it.',keto:'Grilled pork ribs or beef with salad. Lunch only, arrive by 12:30.'},
  {id:'trindade',c:'L',k:F,n:'Cervejaria Trindade',la:38.7125,lo:-9.1420,d:'Beer hall from 1836 inside an old convent, covered in tiles.',f:'The building was a convent before it became Lisbon\'s oldest beer hall; look for the tiled walls.',keto:'"Bife à Trindade" (steak with egg). Ask for salad instead of chips; dry wine instead of beer.'},
  {id:'timeout',c:'L',k:F,n:'Time Out Market',la:38.7068,lo:-9.1458,d:'Food hall with dozens of stalls, good when you each want something different.',f:'It has been Lisbon\'s main fresh market, Mercado da Ribeira, since 1882.',keto:'Look for steak, chicken or charcuterie stalls. Easy to dodge the fish.'},
  // Porto
@@ -71,7 +71,7 @@ const POIS = [
  {id:'bolhao',c:'P',k:F,n:'Mercado do Bolhão',la:41.1497,lo:-8.6058,d:'Restored 1914 market hall. Stalls of cheese, cured ham, olives and flowers.',f:'It reopened in 2022 after a five-year restoration, with the old traders back in their places.',keto:'Perfect keto picnic: "presunto" (cured ham), "queijo da Serra" (cheese), olives.'},
  {id:'almas',c:'P',k:S,n:'Capela das Almas',la:41.1494,lo:-8.6062,d:'Small chapel covered top to bottom in blue and white tiles, on shopping street Santa Catarina.',f:'The outside has almost 16,000 tiles showing the lives of saints.'},
  {id:'majestic',c:'P',k:S,n:'Majestic Café',la:41.1471,lo:-8.6064,d:'Belle-époque café from 1921 with mirrors and carved wood. Pricey, but worth a coffee.',f:'It is often listed among the most beautiful cafés in the world.'},
- {id:'brasao',c:'P',k:F,n:'Brasão Aliados',la:41.1480,lo:-8.6118,d:'Lively spot for steaks and Porto\'s famous francesinha.',f:'The francesinha ("little French girl") was invented in the 1950s by a returning emigrant inspired by the croque-monsieur.',keto:'Francesinha is bread-heavy. Go for "posta" (beef) or "picanha" with salad.'},
+ {id:'brasao',c:'P',k:F,n:'Brasão Aliados',la:41.1491,lo:-8.6098,q:'Brasão Cervejaria Aliados, Rua Ramalho Ortigão 28, Porto',d:'Lively spot for steaks and Porto\'s famous francesinha.',f:'The francesinha ("little French girl") was invented in the 1950s by a returning emigrant inspired by the croque-monsieur.',keto:'Francesinha is bread-heavy. Go for "posta" (beef) or "picanha" with salad.'},
  {id:'avillezp',c:'P',k:F,n:'Cantinho do Avillez Porto',la:41.1438,lo:-8.6131,d:'Relaxed restaurant by chef José Avillez (the Encanto chef), modern Portuguese plates.',f:'Avillez trained with Ferran Adrià at the legendary elBulli.',keto:'Meat dishes are on the menu; ask for vegetables instead of rice or potatoes.'},
  {id:'manteigariap',c:'P',k:W,n:'Manteigaria (Porto)',la:41.1486,lo:-8.6062,d:'The Porto branch of the famous custard-tart bakery, a short walk from your hotel.',f:'The bell rings here too when fresh tarts come out.',sweet:'A warm nata for him with his morning coffee.'},
  {id:'confbolhao',c:'P',k:W,n:'Confeitaria do Bolhão',la:41.1493,lo:-8.6070,d:'Historic pastry shop from 1896 by the market. Glass cases of traditional Porto sweets.',f:'It is one of the oldest pastry shops in Porto.',sweet:'For him: try a "pão de ló" (airy sponge) or a "jesuíta" (puff pastry with icing).'},
@@ -236,9 +236,46 @@ function resolvePins(list, c) {
   return ids;
 }
 
+
+/* ---------- photos (Wikipedia search term), menus, prices, booking ---------- */
+const EX = {
+ comercio:{img:'Praça do Comércio'}, arco:{img:'Rua Augusta Arch'}, justa:{img:'Santa Justa Lift'}, rossio:{img:'Rossio Square Lisbon'},
+ carmo:{img:'Carmo Convent Lisbon'}, se:{img:'Lisbon Cathedral'}, castelo:{img:'São Jorge Castle'}, luzia:{img:'Miradouro de Santa Luzia'},
+ graca:{img:'Miradouro da Senhora do Monte'}, spedro:{img:'Miradouro de São Pedro de Alcântara'}, brasileira:{img:'A Brasileira café Lisbon'},
+ tram28:{img:'Lisbon tram 28'}, alfama:{img:'Alfama'}, fadomuseum:{img:'Fado Museum Lisbon'}, oriente:{img:'Gare do Oriente'},
+ jeronimos:{img:'Jerónimos Monastery'}, torre:{img:'Belém Tower'}, nata:{img:'Pastéis de Belém',price:'€',menu:[['Pastel de Belém (custard tart)','about €1.50']]},
+ saodebento:{img:'Portuguese steak bife',cap:'Dish photo',price:'€€€ · about €35 to €45 a person',menu:[['Bife à Café de São Bento (steak in cream and mustard sauce)','signature'],['Steak tartare or carpaccio','starter'],['Prego (steak roll), skip the bread','light option']],book:'https://cafesaobento.com',hours:'Lunch Mon to Fri, dinner every day from 19:00 until late'},
+ saladecorte:{img:'Dry-aged beef steak',cap:'Dish photo',price:'€€€ · about €40 to €60 a person',menu:[['Dry-aged rib-eye or T-bone, charcoal oven','signature'],['Grilled vegetables or salad','side'],['Oxtail','house favourite']],book:'https://saladecorte.pt',hours:'Lunch and dinner every day'},
+ bonjardim:{img:'Piri piri chicken',cap:'Dish photo',price:'€ · about €12 to €18 a person',menu:[['Frango assado piri-piri (half chicken)','signature'],['Mixed salad','side'],['Grilled pork or steak','options']],phone:'+351 21 342 7424',hours:'Every day 12:00 to 23:00. No booking, just walk in.'},
+ zecornos:{img:'Grilled pork ribs',cap:'Dish photo',price:'€ · about €12 to €18 a person',menu:[['Entrecosto ("piano" pork ribs)','best-seller'],['Grilled steak or pork chop','with salad']],phone:'+351 21 886 9641',hours:'Lunch Mon to Sat; dinner Thu to Sat. Walk-in, arrive early.'},
+ trindade:{img:'Cervejaria Trindade',price:'€€ · about €25 to €35 a person',menu:[['Bife à Trindade (steak with egg and sauce)','signature'],['Presunto (cured ham)','starter'],['Salad instead of chips','ask for it']],book:'https://www.cervejariatrindade.pt/en/',phone:'+351 213 423 506',hours:'Every day from noon until midnight (1:00 Fri and Sat)'},
+ timeout:{img:'Mercado da Ribeira Lisbon',price:'€€ · stalls about €10 to €20 a dish',menu:[['Steak, grilled chicken and charcuterie stalls','pick and mix'],['Santini ice cream stall','for him']],hours:'Every day, roughly 10:00 to midnight'},
+ santini:{img:'Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'}, nannarella:{img:'Gelato',cap:'Photo of gelato',price:'€ · about €3 to €5'},
+ manteigaria:{img:'Pastel de nata',price:'€ · about €1.50 a tart'},
+ saobento:{img:'São Bento railway station'}, lello:{img:'Livraria Lello'}, clerigos:{img:'Clérigos Church'}, sep:{img:'Porto Cathedral'},
+ ribeira:{img:'Ribeira Porto'}, ponte:{img:'Dom Luís I Bridge'}, morro:{img:'Jardim do Morro'}, cellars:{img:'Port wine cellars Vila Nova de Gaia',price:'€€ · tours and tastings about €20 to €40 a person'},
+ bolhao:{img:'Bolhão Market',price:'€ · ham, cheese and olives priced by weight'}, almas:{img:'Capela das Almas'}, majestic:{img:'Majestic Café Porto',price:'€€ · coffee is pricey, about €5'},
+ brasao:{img:'Francesinha',cap:'Dish photo: francesinha',price:'€€ · about €20 to €30 a person',menu:[['Lombo (sirloin) with Serra da Estrela cheese','keto pick'],['Picanha with salad','keto pick'],['Francesinha','for him, not keto']],phone:'+351 93 415 8672',hours:'Lunch and dinner every day'},
+ avillezp:{img:'Cantinho do Avillez',price:'€€€ · about €35 to €50 a person',menu:[['Francesinha "Cantinho style"','for him'],['Meat dishes with vegetables','ask to swap rice or potatoes']],book:'https://www.cantinhodoavillez.pt/en/cantinho-do-avillez-porto/',phone:'+351 223 227 879',hours:'Every day 12:30 to 23:00'},
+ manteigariap:{img:'Pastel de nata',price:'€ · about €1.50 a tart'}, confbolhao:{img:'Pão de ló',cap:'Photo of pão de ló',price:'€ · pastries about €1.50 to €3'},
+ campanha:{img:'Porto Campanhã station'}
+};
+const photoCache = store.get('photos', {});
+async function photoFor(term) {
+  if (term in photoCache) return photoCache[term];
+  try {
+    const r = await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(term) + '&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&format=json&origin=*');
+    const j = await r.json();
+    const pg = Object.values(j?.query?.pages || {})[0];
+    const src = pg?.thumbnail?.source || null;
+    photoCache[term] = src && src.startsWith('https://') ? src : null; store.set('photos', photoCache);
+    return photoCache[term];
+  } catch (e) { return null; }
+}
+
 /* ---------- map ---------- */
-const hasL = typeof L !== 'undefined';
-let map = null; const markers = {}; let meMk = null, accC = null;
+const hasL = typeof maplibregl !== 'undefined';
+let map = null; const markers = {}; let meMk = null;
 const GLYPH = {
  sight: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17l-6.1 3.4 1.4-6.8L2.2 9l6.9-.7Z"/></svg>',
  food: '<svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 1-1 1.7V22H4V11.7A2 2 0 0 1 3 10V2h1.5v6h1V2h1v6h1V2Zm9 0c2.2 0 4 2.7 4 6 0 2.2-.8 3.5-2 4.2V22h-2Z"/></svg>',
@@ -256,21 +293,40 @@ function allPlaces() {
 }
 function initMap() {
   if (!hasL) { $('#map').innerHTML = '<p style="padding:120px 20px;text-align:center">Map could not load. Check your connection.</p>'; return; }
-  map = L.map('map', { zoomControl: false, attributionControl: true }).setView([CITY.L.la, CITY.L.lo], 15);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', className: 'tiles', attribution: '© OpenStreetMap, © CARTO' }).addTo(map);
+  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [CITY.L.lo, CITY.L.la], zoom: 15, pitch: 50, bearing: -20, maxPitch: 75, attributionControl: { compact: true } });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: false }), 'top-left');
+  map.on('load', () => {
+    try {
+      map.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+      if (is3D) map.setTerrain({ source: 'dem', exaggeration: 1.6 });
+      map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .35, 'hillshade-shadow-color': '#5a6a8a' } }, map.getStyle().layers.find(l => l.type === 'symbol')?.id);
+    } catch (e) {}
+  });
   for (const p of allPlaces()) {
-    const icon = L.divIcon({ className: '', html: '<div class="pinw' + (stamps.has(p.id) ? ' got' : '') + '"><div class="pin k-' + p.k + '">' + GLYPH[p.k] + '</div></div>', iconSize: [34, 34], iconAnchor: [17, 36] });
-    markers[p.id] = L.marker([p.la, p.lo], { icon, title: p.n }).addTo(map).on('click', () => openPlace(p.id));
+    const el = document.createElement('div');
+    el.className = 'pinw' + (stamps.has(p.id) ? ' got' : '');
+    el.innerHTML = '<div class="pin k-' + p.k + '">' + GLYPH[p.k] + '</div>';
+    el.title = p.n;
+    el.addEventListener('click', ev => { ev.stopPropagation(); openPlace(p.id); });
+    markers[p.id] = { el, mk: new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lo, p.la]).addTo(map) };
   }
-  map.on('click', closeSheet);
+  map.on('click', e => { if (!e.originalEvent?.target?.closest?.('.pinw')) closeSheet(); });
   map.on('dragstart', () => { follow = false; $('#locate').classList.remove('on'); });
 }
+let is3D = store.get('3d', true);
+function toggle3D() {
+  is3D = !is3D; store.set('3d', is3D); $('#d3').classList.toggle('on', is3D);
+  if (!map) return;
+  try { map.setTerrain(is3D ? { source: 'dem', exaggeration: 1.6 } : null); } catch (e) {}
+  map.easeTo({ pitch: is3D ? 55 : 0, bearing: is3D ? -20 : 0, duration: 700 });
+  toast(is3D ? '3D on: drag with two fingers to tilt and turn.' : 'Flat map.');
+}
 function setHot(ids) {
-  for (const [id, m] of Object.entries(markers)) { const el = m.getElement()?.firstChild; if (el) el.classList.toggle('hot', ids.includes(id)); }
+  for (const [id, m] of Object.entries(markers)) m.el.classList.toggle('hot', ids.includes(id));
 }
 function showCity(c, fly) {
   cityView = c; $('#cityLbl').textContent = c === 'L' ? 'PORTO' : 'LISBOA';
-  if (map && fly) map.flyTo([CITY[c].la, CITY[c].lo], CITY[c].z, { duration: .8 });
+  if (map && fly) map.flyTo({ center: [CITY[c].lo, CITY[c].la], zoom: CITY[c].z, duration: 900 });
 }
 
 /* ---------- GPS ---------- */
@@ -280,9 +336,9 @@ function startGPS() {
     const first = !here;
     here = { la: pos.coords.latitude, lo: pos.coords.longitude, acc: pos.coords.accuracy };
     if (map) {
-      if (!meMk) { meMk = L.marker([here.la, here.lo], { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [20, 20] }), zIndexOffset: 1000 }).addTo(map); accC = L.circle([here.la, here.lo], { radius: here.acc, color: '#2a7bff', weight: 1, fillOpacity: .08 }).addTo(map); }
-      else { meMk.setLatLng([here.la, here.lo]); accC.setLatLng([here.la, here.lo]).setRadius(here.acc); }
-      if (follow || first) map.setView([here.la, here.lo], Math.max(map.getZoom(), 16));
+      if (!meMk) { const el = document.createElement('div'); el.className = 'me'; meMk = new maplibregl.Marker({ element: el }).setLngLat([here.lo, here.la]).addTo(map); }
+      else meMk.setLngLat([here.lo, here.la]);
+      if (follow || first) map.easeTo({ center: [here.lo, here.la], zoom: Math.max(map.getZoom(), 16) });
     }
     checkNear(); refresh();
   }, err => { toast(err.code === 1 ? 'Location is off. Allow it in your browser settings to see your dot.' : 'Can\'t find you right now.'); follow = false; $('#locate').classList.remove('on'); }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
@@ -336,16 +392,27 @@ $('#cards').addEventListener('scroll', () => {
 function gmaps(p) { const q = encodeURIComponent(p.q || (p.n + ', ' + (p.c === 'P' ? 'Porto' : 'Lisboa') + ', Portugal')); return 'https://www.google.com/maps/dir/?api=1&destination=' + q + '&travelmode=walking'; }
 function openPlace(id) {
   const p = allPlaces().find(x => x.id === id); if (!p) return;
+  const x = EX[p.id] || {};
   const kinds = { sweet: 'Sweet treat for him', sight: 'Landmark', food: 'Keto-friendly food', view: 'Viewpoint', move: 'Getting around', hotel: 'Your hotel', event: 'Your booking' };
   const w = walk(p, p.c);
-  $('#sheetIn').innerHTML = '<div class="kind">' + esc(kinds[p.k]) + ' · ' + esc(w.txt) + '</div><h2>' + esc(p.n) + '</h2><p>' + esc(p.d) + '</p>' +
+  const gq = encodeURIComponent(p.q || (p.n + ', ' + (p.c === 'P' ? 'Porto' : 'Lisboa')));
+  $('#sheetIn').innerHTML = (x.img ? '<div class="photo" id="ph"></div>' : '') + '<div class="kind">' + esc(kinds[p.k]) + ' · ' + esc(w.txt) + '</div><h2>' + esc(p.n) + '</h2>' +
+    (x.price ? '<div style="margin-top:6px"><span class="price">' + esc(x.price) + '</span></div>' : '') +
+    '<p>' + esc(p.d) + '</p>' +
+    (x.menu ? '<table class="menu">' + x.menu.map(m => '<tr><td>' + esc(m[0]) + '</td><td>' + esc(m[1]) + '</td></tr>').join('') + '</table>' : '') +
+    (x.hours ? '<p class="note">' + esc(x.hours) + (x.phone ? ' · Phone ' + esc(x.phone) : '') + '</p>' : '') +
     (p.f ? '<div class="fact"><b>Fun fact</b><br>' + esc(p.f) + '</div>' : '') +
-    (p.keto ? '<div class="keto"><b>Keto tip</b><br>' + esc(p.keto) + '</div>' : '') + (p.sweet ? '<div class="keto" style="background:color-mix(in srgb,#e85d9a 14%,var(--card))"><b>Sweet tip</b><br>' + esc(p.sweet) + '</div>' : '') +
+    (p.keto ? '<div class="keto"><b>Keto tip</b><br>' + esc(p.keto) + '</div>' : '') +
+    (p.sweet ? '<div class="keto" style="background:color-mix(in srgb,#e85d9a 14%,var(--card))"><b>Sweet tip</b><br>' + esc(p.sweet) + '</div>' : '') +
     '<div class="btns"><a class="btn" href="' + gmaps(p) + '" target="_blank" rel="noopener">Directions</a>' +
-    (POIS.some(x => x.id === p.id) ? (stamps.has(p.id) ? '<span class="btn alt">Stamp collected</span>' : '<button class="btn yel" data-stamp="' + esc(p.id) + '">I\'m here! Collect stamp</button>') : '') +
-    '<button class="btn alt" id="closeSheet">Close</button></div>' + (p.k === 'food' ? '<p class="note">Opening hours change in December; check before you go.</p>' : '');
-  $('#sheet').classList.add('open');
-  if (map) map.panTo([p.la, p.lo]);
+    (x.book ? '<a class="btn yel" href="' + esc(x.book) + '" target="_blank" rel="noopener">Book a table</a>' : '') +
+    (x.phone ? '<a class="btn alt" href="tel:' + esc(x.phone.replace(/\s/g, '')) + '">Call</a>' : '') +
+    ((p.k === 'food' || p.k === 'sweet') ? '<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener">Photos and reviews</a>' : '') +
+    (POIS.some(y => y.id === p.id) ? (stamps.has(p.id) ? '<span class="btn alt">Stamp collected</span>' : '<button class="btn alt" data-stamp="' + esc(p.id) + '">I\'m here! Collect stamp</button>') : '') +
+    '<button class="btn alt" id="closeSheet">Close</button></div>' + ((p.k === 'food' || p.k === 'sweet') ? '<p class="note">Prices are approximate and December hours can change; check before you go.</p>' : '');
+  $('#sheet').classList.add('open'); $('#sheet').scrollTop = 0;
+  if (x.img) photoFor(x.img).then(src => { const ph = $('#ph'); if (!ph) return; if (src) { const im = new Image(); im.alt = p.n; im.src = src; im.onerror = () => ph.remove(); ph.append(im); const sm = document.createElement('small'); sm.textContent = (x.cap ? x.cap + ' · ' : '') + 'Wikipedia'; ph.append(sm); } else ph.remove(); });
+  if (map) map.easeTo({ center: [p.lo, p.la], offset: [0, -Math.round(innerHeight * .25)], duration: 600 });
 }
 function closeSheet() { $('#sheet').classList.remove('open'); }
 
@@ -361,7 +428,7 @@ function say(text) {
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3800); }
 function collect(id) {
   stamps.add(id); store.set('stamps', [...stamps]);
-  const el = markers[id]?.getElement()?.firstChild; if (el) el.classList.add('got');
+  markers[id]?.el.classList.add('got');
   toast('Stamp collected! ' + stamps.size + ' of ' + POIS.length + '.'); lastKey = ''; refresh();
   if ($('#sheet').classList.contains('open')) openPlace(id);
 }
@@ -526,10 +593,10 @@ function tab(name) {
   ['plan', 'play', 'words', 'tools'].forEach(p => $('#p-' + p).hidden = p !== name);
   closeSheet();
   if (name === 'plan') renderPlan(); if (name === 'play') renderPlay(); if (name === 'words') renderWords(); if (name === 'tools') renderTools();
-  if (name === 'map') { map?.invalidateSize(); lastKey = ''; refresh(); }
+  if (name === 'map') { map?.resize(); lastKey = ''; refresh(); }
 }
 document.addEventListener('click', ev => {
-  const b = ev.target.closest('[data-t],[data-tab],[data-open],[data-say],[data-stamp],#closeSheet,#preview,#locate,#cityBtn');
+  const b = ev.target.closest('[data-t],[data-tab],[data-open],[data-say],[data-stamp],#closeSheet,#preview,#locate,#cityBtn,#d3');
   if (!b) return;
   if (b.dataset.t) tab(b.dataset.t);
   else if (b.dataset.tab) tab(b.dataset.tab);
@@ -538,12 +605,14 @@ document.addEventListener('click', ev => {
   else if (b.dataset.stamp) collect(b.dataset.stamp);
   else if (b.id === 'closeSheet') closeSheet();
   else if (b.id === 'preview') { sim = null; b.hidden = true; cityView = null; lastKey = ''; refresh(); showCity(cityAt(now()), true); }
-  else if (b.id === 'locate') { follow = true; b.classList.add('on'); if (here && map) map.setView([here.la, here.lo], 17); startGPS(); }
+  else if (b.id === 'locate') { follow = true; b.classList.add('on'); if (here && map) map.easeTo({ center: [here.lo, here.la], zoom: 17 }); startGPS(); }
+  else if (b.id === 'd3') toggle3D();
   else if (b.id === 'cityBtn') showCity(cityView === 'L' ? 'P' : 'L', true);
 });
 
 
 initMap();
+$('#d3').classList.toggle('on', is3D);
 refresh();
 updEur(); updWx();
 fetchLive();
