@@ -280,7 +280,7 @@ async function photoFor(term) {
 
 /* ---------- map ---------- */
 const hasL = typeof maplibregl !== 'undefined';
-let map = null; const markers = {}; let meMk = null;
+let map = null; const markers = {}; let meMk = null; let is3D = store.get('3d', true);
 const GLYPH = {
  sight: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17l-6.1 3.4 1.4-6.8L2.2 9l6.9-.7Z"/></svg>',
  food: '<svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 1-1 1.7V22H4V11.7A2 2 0 0 1 3 10V2h1.5v6h1V2h1v6h1V2Zm9 0c2.2 0 4 2.7 4 6 0 2.2-.8 3.5-2 4.2V22h-2Z"/></svg>',
@@ -298,13 +298,12 @@ function allPlaces() {
 }
 function initMap() {
   if (!hasL) { $('#map').innerHTML = '<p style="padding:120px 20px;text-align:center">Map could not load. Check your connection.</p>'; return; }
-  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [CITY.L.lo, CITY.L.la], zoom: 15, pitch: 50, bearing: -20, maxPitch: 75, attributionControl: { compact: true } });
+  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [CITY.L.lo, CITY.L.la], zoom: 15, pitch: is3D ? 50 : 0, bearing: is3D ? -20 : 0, maxPitch: 75, attributionControl: { compact: true } });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: false }), 'top-left');
   map.on('load', () => {
     try {
       map.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
-      if (is3D) map.setTerrain({ source: 'dem', exaggeration: 1.6 });
-      map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .35, 'hillshade-shadow-color': '#5a6a8a' } }, map.getStyle().layers.find(l => l.type === 'symbol')?.id);
+      map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .5, 'hillshade-shadow-color': '#5a6a8a' } }, map.getStyle().layers.find(l => l.type === 'symbol')?.id);
     } catch (e) {}
   });
   for (const p of allPlaces()) {
@@ -318,13 +317,11 @@ function initMap() {
   map.on('click', e => { if (!e.originalEvent?.target?.closest?.('.pinw')) closeSheet(); });
   map.on('dragstart', () => { follow = false; $('#locate').classList.remove('on'); });
 }
-let is3D = store.get('3d', true);
 function toggle3D() {
   is3D = !is3D; store.set('3d', is3D); $('#d3').classList.toggle('on', is3D);
   if (!map) return;
-  try { map.setTerrain(is3D ? { source: 'dem', exaggeration: 1.6 } : null); } catch (e) {}
   map.easeTo({ pitch: is3D ? 55 : 0, bearing: is3D ? -20 : 0, duration: 700 });
-  toast(is3D ? '3D on: drag with two fingers to tilt and turn.' : 'Flat map.');
+  toast(is3D ? '3D on: drag with two fingers to tilt and turn.' : 'Flat map, seen from above.');
 }
 function setHot(ids) {
   for (const [id, m] of Object.entries(markers)) m.el.classList.toggle('hot', ids.includes(id));
