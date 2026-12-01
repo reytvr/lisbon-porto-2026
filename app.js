@@ -416,7 +416,8 @@ function openPlace(id) {
     (POIS.some(y => y.id === p.id) ? (stamps.has(p.id) ? '<span class="btn alt">Stamp collected</span>' : '<button class="btn alt" data-stamp="' + esc(p.id) + '">I\'m here! Collect stamp</button>') : '') +
     '<button class="btn alt" id="closeSheet">Close</button></div>' + ((p.k === 'food' || p.k === 'sweet') ? '<p class="note">Prices are approximate and December hours can change; check before you go.</p>' : '');
   $('#sheet').classList.add('open'); $('#sheet').scrollTop = 0;
-  if (x.img) photoFor(x.img).then(src => { const ph = $('#ph'); if (!ph) return; if (src) { const im = new Image(); im.alt = p.n; im.src = src; im.onerror = () => ph.remove(); ph.append(im); const sm = document.createElement('small'); sm.textContent = (x.cap ? x.cap + ' · ' : '') + 'Wikimedia'; ph.append(sm); } else ph.remove(); });
+  const tok = openPlace.tok = (openPlace.tok || 0) + 1;
+  if (x.img) photoFor(x.img).then(src => { const ph = $('#ph'); if (!ph || tok !== openPlace.tok) return; if (src) { const im = new Image(); im.alt = p.n; im.src = src; im.onerror = () => ph.remove(); ph.append(im); const sm = document.createElement('small'); sm.textContent = (x.cap ? x.cap + ' · ' : '') + 'Wikimedia'; ph.append(sm); } else ph.remove(); });
   if (map) map.easeTo({ center: [p.lo, p.la], offset: [0, -Math.round(innerHeight * .25)], duration: 600 });
 }
 function closeSheet() { $('#sheet').classList.remove('open'); }
