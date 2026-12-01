@@ -308,7 +308,8 @@ function initMap() {
   });
   for (const p of allPlaces()) {
     const el = document.createElement('div');
-    el.className = 'pinw' + (stamps.has(p.id) ? ' got' : '');
+    el.className = 'pinw' + (stamps.has(p.id) ? ' got' : '') + (p.k === 'hotel' ? ' home' : '');
+    if (p.k === 'hotel') el.dataset.label = 'Your hotel';
     el.innerHTML = '<div class="pin k-' + p.k + '">' + GLYPH[p.k] + '</div>';
     el.title = p.n;
     el.addEventListener('click', ev => { ev.stopPropagation(); openPlace(p.id); });
@@ -590,16 +591,50 @@ async function fetchLive() {
   store.set('wx', wx); updWx();
 }
 
+
+/* ---------- Ask anything (opens the question in the person's own Claude app; nothing is paid or sent by this page) ---------- */
+function nearestPlace() {
+  const t = now(), c = cityAt(t), ref = refPoint(c);
+  const p = POIS.filter(x => x.c === c).sort((a, b) => dist(ref, a) - dist(ref, b))[0];
+  return { c, name: gps() ? p.n : (stayFor(c)?.name || p.n) };
+}
+function askPrompt(q) {
+  const t = now(), np = nearestPlace();
+  return 'We are a couple in our 40s on holiday in ' + CITY[np.c].n + ', Portugal. It is ' + fmtD(t) + ', ' + fmtT(t) + ' local time. We are near ' + np.name + ', on foot. My partner does not eat fish or seafood, and I eat keto (no sugar, low carb). He loves ice cream and sweets. Please answer briefly with specific places, walking times and Google Maps links.\n\nQuestion: ' + q;
+}
+function renderAsk() {
+  const np = nearestPlace();
+  $('#askIn').innerHTML = '<h2>Ask anything</h2><p class="sub">Type a question. It opens in your Claude app with where you are and your food preferences already filled in.</p>' +
+    '<textarea id="askQ" placeholder="Where\'s the nearest park with nice benches where we can eat our ice cream?"></textarea>' +
+    '<div class="ex">' + ['Nearest park with benches for our ice cream?', 'A keto-friendly dinner nearby, no fish?', 'Best gelato within 10 minutes?', 'Somewhere dry and fun if it rains?', 'Is there a pharmacy open now?'].map(e => '<button data-ex="' + esc(e) + '">' + esc(e) + '</button>').join('') + '</div>' +
+    '<div class="btns"><a class="btn" id="askClaude" target="_blank" rel="noopener" href="#">Ask Claude</a><a class="btn alt" id="askMaps" target="_blank" rel="noopener" href="#">Search Google Maps nearby</a></div>' +
+    '<p class="note">Using: near ' + esc(np.name) + ', ' + esc(CITY[np.c].n) + '. Uses your own Claude account, with no extra cost. Nothing is sent until you tap a button.</p>';
+  const q = $('#askQ');
+  const upd = () => {
+    const v = q.value.trim() || q.placeholder;
+    $('#askClaude').href = 'https://claude.ai/new?q=' + encodeURIComponent(askPrompt(v));
+    $('#askMaps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.replace(/\?$/, '') + ' near ' + np.name + ', ' + CITY[np.c].n);
+  };
+  q.oninput = upd; upd();
+  $('#askIn').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { q.value = b.dataset.ex; upd(); q.focus(); });
+}
+function goHome() {
+  const c = cityAt(now()), s = stayFor(c) || stays()[0];
+  if (!s) { toast('Open your personal link to load your hotel.'); return; }
+  tab('map'); showCity(s.city, false);
+  map?.flyTo({ center: [s.lo, s.la], zoom: 16.5, duration: 900 });
+}
+
 /* ---------- tabs & events ---------- */
 function tab(name) {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === name));
-  ['plan', 'play', 'words', 'tools'].forEach(p => $('#p-' + p).hidden = p !== name);
+  ['ask', 'plan', 'play', 'words', 'tools'].forEach(p => $('#p-' + p).hidden = p !== name);
   closeSheet();
-  if (name === 'plan') renderPlan(); if (name === 'play') renderPlay(); if (name === 'words') renderWords(); if (name === 'tools') renderTools();
+  if (name === 'ask') renderAsk(); if (name === 'plan') renderPlan(); if (name === 'play') renderPlay(); if (name === 'words') renderWords(); if (name === 'tools') renderTools();
   if (name === 'map') { map?.resize(); lastKey = ''; refresh(); }
 }
 document.addEventListener('click', ev => {
-  const b = ev.target.closest('[data-t],[data-tab],[data-open],[data-say],[data-stamp],#closeSheet,#preview,#locate,#cityBtn,#d3');
+  const b = ev.target.closest('[data-t],[data-tab],[data-open],[data-say],[data-stamp],#closeSheet,#preview,#locate,#cityBtn,#d3,#homeBtn');
   if (!b) return;
   if (b.dataset.t) tab(b.dataset.t);
   else if (b.dataset.tab) tab(b.dataset.tab);
@@ -610,6 +645,7 @@ document.addEventListener('click', ev => {
   else if (b.id === 'preview') { sim = null; b.hidden = true; cityView = null; lastKey = ''; refresh(); showCity(cityAt(now()), true); }
   else if (b.id === 'locate') { follow = true; b.classList.add('on'); if (here && map) map.easeTo({ center: [here.lo, here.la], zoom: 17 }); startGPS(); }
   else if (b.id === 'd3') toggle3D();
+  else if (b.id === 'homeBtn') goHome();
   else if (b.id === 'cityBtn') showCity(cityView === 'L' ? 'P' : 'L', true);
 });
 

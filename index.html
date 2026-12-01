@@ -35,8 +35,18 @@ a{color:var(--blue)}
 .chip{pointer-events:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;box-shadow:var(--sh);font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap}
 .chip small{font-weight:600;color:var(--soft)}
 #preview{background:var(--yel);border-color:var(--yel);color:#3a2a00}
+#askBtn{flex-basis:100%;justify-content:flex-start;color:var(--soft);font-weight:700;max-width:520px}
+#askBtn svg{width:18px;height:18px;flex:none}
+.pinw.home{z-index:5}
+.pinw.home .pin{width:46px;height:46px;border-width:3.5px;background:#8a4fd1}
+.pinw.home .pin svg{width:22px;height:22px}
+.pinw.home::before{content:"";position:absolute;left:-12px;top:-12px;width:70px;height:70px;border-radius:50%;background:#8a4fd1;opacity:.25;animation:pulse 2.4s ease-out infinite}
+.pinw.home::after{content:attr(data-label);position:absolute;left:50%;top:50px;transform:translateX(-50%);background:#8a4fd1;color:#fff;font:800 12px Nunito,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#ask textarea{width:100%;min-height:110px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;resize:vertical}
+.ex{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ex button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;text-align:left}
 /* map controls */
-#ctrls{position:fixed;right:12px;z-index:500;top:calc(env(safe-area-inset-top,0px) + 112px);display:flex;flex-direction:column;gap:10px}
+#ctrls{position:fixed;right:12px;z-index:500;top:calc(env(safe-area-inset-top,0px) + 160px);display:flex;flex-direction:column;gap:10px}
 .fab{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:grid;place-items:center}
 .fab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .fab svg{width:24px;height:24px}
@@ -140,7 +150,7 @@ label{font-weight:800;font-size:14px}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
 .me{width:20px;height:20px;border-radius:50%;background:#2a7bff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(42,123,255,.25)}
 @media (prefers-reduced-motion:reduce){.pinw.hot::before,.pinw.hot .pin{animation:none}#sheet{transition:none}}
-.maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top,0px) + 112px)}
+.maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top,0px) + 160px)}
 .maplibregl-ctrl-attrib{font-size:10px}
 .pinw{cursor:pointer}
 .photo{margin:-10px calc(-1*max(16px,env(safe-area-inset-left,0px))) 10px;height:200px;background:var(--blue2);position:relative;overflow:hidden}
@@ -160,18 +170,21 @@ label{font-weight:800;font-size:14px}
   <div class="chip" id="clock">--:--</div>
   <div class="chip" id="wxchip">…</div>
   <div class="chip" id="eurchip">€1 = ₪…</div>
+  <button class="chip" id="askBtn" data-t="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ask anything… "nearest park with benches?"</button>
   <button class="chip" id="preview" hidden>Preview · tap for live</button>
 </div>
 
 <div id="ctrls">
   <button class="fab" id="locate" aria-label="Show my live location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <button class="fab" id="d3" aria-label="3D view"><span class="disp" style="font-size:15px">3D</span></button>
+  <button class="fab" id="homeBtn" aria-label="Show my hotel"><svg viewBox="0 0 24 24" fill="#8a4fd1"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3Z"/></svg></button>
   <button class="fab" id="cityBtn" aria-label="Switch city"><span class="disp" id="cityLbl" style="font-size:13px">PRT</span></button>
 </div>
 
 <div id="cards" aria-live="polite"></div>
 <div class="dots" id="dots"></div>
 
+<section class="panel" id="p-ask" hidden><div class="in" id="askIn"></div></section>
 <section class="panel" id="p-plan" hidden><div class="in" id="planIn"></div></section>
 <section class="panel" id="p-play" hidden><div class="in" id="playIn"></div></section>
 <section class="panel" id="p-words" hidden><div class="in" id="wordsIn"></div></section>
@@ -189,6 +202,6 @@ label{font-weight:800;font-size:14px}
 </nav>
 
 <script src="maplibre-gl.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
