@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d4fa3">
+<meta name="theme-color" content="#3D6B99">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Olá Portugal</title>
@@ -20,8 +20,8 @@
    COLOUR tile white, azulejo cobalt, tram yellow, roof terracotta
    TYPE Fredoka display + Nunito text
    LAYOUT full-screen map, floating top chips, swipeable "right now" cards above a bottom tab bar */
-:root{--bg:#fffdf8;--ink:#15233f;--soft:#5b6785;--blue:#1d4fa3;--blue2:#dce7fb;--yel:#ffc61a;--yel2:#fff3c4;--red:#e2573b;--grn:#2f9d68;--card:#ffffff;--line:#e3e7f0;--sh:0 6px 20px rgba(21,35,63,.16)}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1628;--ink:#eef2fb;--soft:#a9b4cf;--blue:#7fa6ff;--blue2:#1c2a4c;--yel:#ffcf3d;--yel2:#3a3216;--card:#18223a;--line:#2a3654;--sh:0 6px 20px rgba(0,0,0,.45)}}
+:root{--bg:#F7F5F0;--ink:#2B3A4A;--soft:#5F6E7E;--blue:#3D6B99;--blue2:#E4ECF3;--yel:#D9B97A;--yel2:#F3EAD6;--red:#B5523B;--grn:#3F7A59;--hotel:#7A5BA6;--card:#ffffff;--line:#E4E1D8;--sh:0 4px 16px rgba(43,58,74,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#1B2430;--ink:#ECEFF3;--soft:#A7B3C0;--blue:#8FB0D3;--blue2:#2A3A4D;--yel:#D9B97A;--yel2:#3A3426;--red:#D98068;--grn:#7DB894;--card:#232E3B;--line:#34414F;--sh:0 4px 16px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -29,7 +29,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-
 h1,h2,h3,.disp{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--blue)}
-#map{position:fixed;inset:0;z-index:0;background:#e9eef7}
+#map{position:fixed;inset:0;z-index:0;background:#DDE6EE}
 /* top chips */
 #top{position:fixed;left:0;right:0;top:0;z-index:500;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .chip{pointer-events:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;box-shadow:var(--sh);font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap}
@@ -38,10 +38,10 @@ a{color:var(--blue)}
 #askBtn{flex-basis:100%;justify-content:flex-start;color:var(--soft);font-weight:700;max-width:520px}
 #askBtn svg{width:18px;height:18px;flex:none}
 .pinw.home{z-index:5}
-.pinw.home .pin{width:46px;height:46px;border-width:3.5px;background:#8a4fd1}
+.pinw.home .pin{width:46px;height:46px;border-width:3.5px;background:var(--hotel)}
 .pinw.home .pin svg{width:22px;height:22px}
-.pinw.home::before{content:"";position:absolute;left:-12px;top:-12px;width:70px;height:70px;border-radius:50%;background:#8a4fd1;opacity:.25;animation:pulse 2.4s ease-out infinite}
-.pinw.home::after{content:attr(data-label);position:absolute;left:50%;top:50px;transform:translateX(-50%);background:#8a4fd1;color:#fff;font:800 12px Nunito,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pinw.home::before{content:"";position:absolute;left:-12px;top:-12px;width:70px;height:70px;border-radius:50%;background:var(--hotel);opacity:.25;animation:pulse 2.4s ease-out infinite}
+.pinw.home::after{content:attr(data-label);position:absolute;left:50%;top:50px;transform:translateX(-50%);background:var(--hotel);color:#fff;font:800 12px Nunito,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #ask textarea{width:100%;min-height:110px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;resize:vertical}
 .ex{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .ex button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;text-align:left}
@@ -73,7 +73,7 @@ a{color:var(--blue)}
 .dots i.on{opacity:1;background:var(--blue);width:16px}
 /* tab bar */
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:700;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px)}
-#tabs button{border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:800;color:var(--soft);border-radius:14px}
+#tabs button{border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;font-weight:800;color:var(--soft);border-radius:14px}
 #tabs button svg{width:24px;height:24px}
 #tabs button.on{color:var(--blue);background:var(--blue2)}
 /* panels */
@@ -141,14 +141,14 @@ label{font-weight:800;font-size:14px}
 /* pins */
 .pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .pin svg{transform:rotate(45deg);width:17px;height:17px;fill:#fff}
-.k-sight{background:var(--blue)}.k-food{background:var(--grn)}.k-event{background:var(--red)}.k-hotel{background:#8a4fd1}.k-move{background:#3a3f55}.k-view{background:#e08a00}.k-sweet{background:#e85d9a}
+.k-sight{background:var(--blue)}.k-food{background:var(--grn)}.k-event{background:var(--red)}.k-hotel{background:var(--hotel)}.k-move{background:#4A5566}.k-view{background:#B9802F}.k-sweet{background:#C2607F}
 
 .pinw.hot::before{content:"";position:absolute;left:-9px;top:-9px;width:52px;height:52px;border-radius:50%;background:var(--yel);opacity:.55;animation:pulse 1.6s ease-out infinite}
 .pinw.hot .pin{animation:bob 1.6s ease-in-out infinite}
 .pinw.got .pin{border-color:var(--yel)}
 @keyframes pulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.4);opacity:0}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
-.me{width:20px;height:20px;border-radius:50%;background:#2a7bff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(42,123,255,.25)}
+.me{width:20px;height:20px;border-radius:50%;background:#2F7BD9;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,123,217,.25)}
 @media (prefers-reduced-motion:reduce){.pinw.hot::before,.pinw.hot .pin{animation:none}#sheet{transition:none}}
 .maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top,0px) + 160px)}
 .maplibregl-ctrl-attrib{font-size:10px}
@@ -177,7 +177,7 @@ label{font-weight:800;font-size:14px}
 <div id="ctrls">
   <button class="fab" id="locate" aria-label="Show my live location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <button class="fab" id="d3" aria-label="3D view"><span class="disp" style="font-size:15px">3D</span></button>
-  <button class="fab" id="homeBtn" aria-label="Show my hotel"><svg viewBox="0 0 24 24" fill="#8a4fd1"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3Z"/></svg></button>
+  <button class="fab" id="homeBtn" aria-label="Show my hotel"><svg viewBox="0 0 24 24" style="fill:var(--hotel)"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3Z"/></svg></button>
   <button class="fab" id="cityBtn" aria-label="Switch city"><span class="disp" id="cityLbl" style="font-size:13px">PRT</span></button>
 </div>
 
@@ -202,6 +202,6 @@ label{font-weight:800;font-size:14px}
 </nav>
 
 <script src="maplibre-gl.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

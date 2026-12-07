@@ -303,7 +303,7 @@ function initMap() {
   map.on('load', () => {
     try {
       map.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
-      map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .5, 'hillshade-shadow-color': '#5a6a8a' } }, map.getStyle().layers.find(l => l.type === 'symbol')?.id);
+      map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .5, 'hillshade-shadow-color': '#6B7A8A' } }, map.getStyle().layers.find(l => l.type === 'symbol')?.id);
     } catch (e) {}
   });
   for (const p of allPlaces()) {
@@ -357,7 +357,7 @@ function checkNear() {
 }
 
 /* ---------- card rendering ---------- */
-const MASCOT = '<svg class="masc" viewBox="0 0 54 54" aria-hidden="true"><rect x="4" y="9" width="46" height="34" rx="9" fill="#ffc61a" stroke="#15233f" stroke-width="2"/><path d="M27 2v7M20 2h14" stroke="#15233f" stroke-width="2"/><rect x="9" y="14" width="15" height="11" rx="3" fill="#dce7fb" stroke="#15233f" stroke-width="1.6"/><rect x="30" y="14" width="15" height="11" rx="3" fill="#dce7fb" stroke="#15233f" stroke-width="1.6"/><circle cx="16.5" cy="20" r="2.4" fill="#15233f"/><circle cx="37.5" cy="20" r="2.4" fill="#15233f"/><path d="M22 32q5 4 10 0" stroke="#15233f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="31" r="2.5" fill="#f39a86"/><circle cx="42" cy="31" r="2.5" fill="#f39a86"/><rect x="4" y="36" width="46" height="4" fill="#e2573b"/><circle cx="15" cy="47" r="4" fill="#15233f"/><circle cx="39" cy="47" r="4" fill="#15233f"/></svg>';
+const MASCOT = '<svg class="masc" viewBox="0 0 54 54" aria-hidden="true"><rect x="4" y="9" width="46" height="34" rx="9" fill="#E3C281" stroke="#2B3A4A" stroke-width="2"/><path d="M27 2v7M20 2h14" stroke="#2B3A4A" stroke-width="2"/><rect x="9" y="14" width="15" height="11" rx="3" fill="#E4ECF3" stroke="#2B3A4A" stroke-width="1.6"/><rect x="30" y="14" width="15" height="11" rx="3" fill="#E4ECF3" stroke="#2B3A4A" stroke-width="1.6"/><circle cx="16.5" cy="20" r="2.4" fill="#2B3A4A"/><circle cx="37.5" cy="20" r="2.4" fill="#2B3A4A"/><path d="M22 32q5 4 10 0" stroke="#2B3A4A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="31" r="2.5" fill="#E8A898"/><circle cx="42" cy="31" r="2.5" fill="#E8A898"/><rect x="4" y="36" width="46" height="4" fill="#B5523B"/><circle cx="15" cy="47" r="4" fill="#2B3A4A"/><circle cx="39" cy="47" r="4" fill="#2B3A4A"/></svg>';
 const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 let lastKey = '';
 function refresh() {
@@ -406,7 +406,7 @@ function openPlace(id) {
     (x.hours ? '<p class="note">' + esc(x.hours) + (x.phone ? ' · Phone ' + esc(x.phone) : '') + '</p>' : '') +
     (p.f ? '<div class="fact"><b>Fun fact</b><br>' + esc(p.f) + '</div>' : '') +
     (p.keto ? '<div class="keto"><b>Keto tip</b><br>' + esc(p.keto) + '</div>' : '') +
-    (p.sweet ? '<div class="keto" style="background:color-mix(in srgb,#e85d9a 14%,var(--card))"><b>Sweet tip</b><br>' + esc(p.sweet) + '</div>' : '') +
+    (p.sweet ? '<div class="keto" style="background:color-mix(in srgb,#C2607F 14%,var(--card))"><b>Sweet tip</b><br>' + esc(p.sweet) + '</div>' : '') +
     '<div class="btns"><a class="btn" href="' + gmaps(p) + '" target="_blank" rel="noopener">Directions</a>' +
     (x.book ? '<a class="btn yel" href="' + esc(x.book) + '" target="_blank" rel="noopener">Book a table</a>' : '') +
     (x.phone ? '<a class="btn alt" href="tel:' + esc(x.phone.replace(/\s/g, '')) + '">Call</a>' : '') +
